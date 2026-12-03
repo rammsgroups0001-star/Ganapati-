@@ -1,1263 +1,715 @@
 <!DOCTYPE html>
-<html lang="en-IN">
+<html lang="en" class="scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Aryan Trading Classes | Option Trading & Derivatives Education India</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --bg-base: #f6f8fc;
-      --surface-glass: rgba(255, 255, 255, 0.78);
-      --surface-solid: #ffffff;
-      --border-glass: rgba(255, 255, 255, 0.95);
-      --border-subtle: rgba(15, 23, 42, 0.08);
-      --ink-primary: #0b132b;
-      --ink-secondary: #334155;
-      --ink-muted: #64748b;
-      --brand-blue: #1d4ed8;
-      --brand-indigo: #4338ca;
-      --brand-emerald: #059669;
-      --brand-emerald-bg: #ecfdf5;
-      --shadow-ambient: 0 20px 45px -15px rgba(11, 19, 43, 0.08);
-      --shadow-card: 0 8px 24px -6px rgba(15, 23, 42, 0.05);
-      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
-      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
-    }
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shiv Travels | Outstation Cab & Car Rental Service</title>
+    <meta name="description" content="Book comfortable outstation cabs and local car rentals across Kolkata, Ranchi, Dhanbad, Patna & nearby cities with Shiv Travels.">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    * {
-      margin: 0;
-      padding: 0;
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
-    }
+    <style>
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background: linear-gradient(135deg, #f8fafc 0%, #eff6ff 50%, #f1f5f9 100%);
+            color: #0f172a;
+        }
 
-    html {
-      scroll-behavior: smooth;
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-base);
-      color: var(--ink-secondary);
-    }
+        /* iOS White Frosted Glassmorphism */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.78);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            box-shadow: 0 10px 30px -5px rgba(15, 23, 42, 0.05), 0 4px 12px -2px rgba(15, 23, 42, 0.03);
+        }
 
-    body {
-      min-height: 100vh;
-      overflow-x: hidden;
-      position: relative;
-      line-height: 1.65;
-    }
+        .glass-nav {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
 
-    /* Interactive Institutional Grid Canvas */
-    #bg-grid-canvas {
-      position: fixed;
-      inset: 0;
-      width: 100%;
-      height: 100%;
-      z-index: -2;
-      pointer-events: none;
-    }
+        .glass-input {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid #cbd5e1;
+            transition: all 0.2s ease;
+        }
 
-    .ambient-glow {
-      position: fixed;
-      border-radius: 50%;
-      filter: blur(100px);
-      z-index: -1;
-      pointer-events: none;
-      animation: floatGlow 14s ease-in-out infinite alternate;
-    }
-    .glow-left {
-      width: 460px;
-      height: 460px;
-      background: rgba(29, 78, 216, 0.11);
-      top: -120px;
-      left: -100px;
-    }
-    .glow-right {
-      width: 420px;
-      height: 420px;
-      background: rgba(5, 150, 105, 0.09);
-      bottom: 5%;
-      right: -90px;
-      animation-delay: -6s;
-    }
+        .glass-input:focus {
+            background: #ffffff;
+            border-color: #2563eb;
+            box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.12);
+            outline: none;
+        }
 
-    @keyframes floatGlow {
-      0% { transform: translate(0, 0) scale(1); }
-      100% { transform: translate(35px, 25px) scale(1.08); }
-    }
-
-    /* Static Regulatory Compliance Strip */
-    .reg-strip {
-      background: #0b132b;
-      color: #e2e8f0;
-      font-size: 0.76rem;
-      padding: 9px 16px;
-      text-align: center;
-      letter-spacing: 0.25px;
-      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .reg-strip strong {
-      color: #34d399;
-      font-weight: 600;
-    }
-
-    .shell {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    /* Frosted Glass Navigation Bar */
-    .navbar-wrap {
-      position: sticky;
-      top: 14px;
-      z-index: 999;
-      padding: 0 16px;
-      margin-top: 14px;
-    }
-
-    .navbar {
-      max-width: 1180px;
-      margin: 0 auto;
-      height: 72px;
-      background: var(--surface-glass);
-      backdrop-filter: blur(22px) saturate(180%);
-      -webkit-backdrop-filter: blur(22px) saturate(180%);
-      border: 1px solid var(--border-glass);
-      box-shadow: var(--shadow-ambient);
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 0 24px;
-      transition: all 0.35s var(--ease-out-expo);
-    }
-
-    .logo-lockup {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .logo-mark {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #0b132b 0%, #1d4ed8 100%);
-      display: grid;
-      place-items: center;
-      color: #fff;
-      font-family: 'JetBrains Mono', monospace;
-      font-weight: 700;
-      font-size: 1rem;
-      box-shadow: 0 6px 16px rgba(29, 78, 216, 0.28);
-      transition: transform 0.4s var(--ease-spring);
-    }
-    .logo-lockup:hover .logo-mark {
-      transform: rotate(-6deg) scale(1.06);
-    }
-
-    .logo-text {
-      display: flex;
-      flex-direction: column;
-      line-height: 1.15;
-    }
-    .logo-text span:first-child {
-      font-weight: 800;
-      font-size: 1.12rem;
-      color: var(--ink-primary);
-      letter-spacing: -0.4px;
-    }
-    .logo-text span:last-child {
-      font-size: 0.68rem;
-      font-weight: 600;
-      color: var(--brand-blue);
-      text-transform: uppercase;
-      letter-spacing: 0.8px;
-    }
-
-    /* Navigation Tabs with Sliding Pill Indicator */
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      position: relative;
-      background: rgba(241, 245, 249, 0.7);
-      padding: 5px;
-      border-radius: 14px;
-      border: 1px solid rgba(255, 255, 255, 0.8);
-    }
-
-    .nav-btn {
-      position: relative;
-      z-index: 2;
-      background: transparent;
-      border: none;
-      padding: 9px 16px;
-      font-size: 0.88rem;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      border-radius: 10px;
-      cursor: pointer;
-      transition: color 0.25s ease, transform 0.2s var(--ease-spring);
-      white-space: nowrap;
-    }
-    .nav-btn:hover {
-      color: var(--ink-primary);
-    }
-    .nav-btn:active {
-      transform: scale(0.95);
-    }
-    .nav-btn.active {
-      color: #ffffff;
-    }
-
-    .nav-pill {
-      position: absolute;
-      z-index: 1;
-      height: calc(100% - 10px);
-      top: 5px;
-      left: 5px;
-      background: linear-gradient(135deg, #0b132b 0%, #1e3a8a 100%);
-      border-radius: 10px;
-      box-shadow: 0 4px 12px rgba(11, 19, 43, 0.2);
-      transition: transform 0.38s var(--ease-spring), width 0.38s var(--ease-spring);
-    }
-
-    .mobile-burger {
-      display: none;
-      width: 42px;
-      height: 42px;
-      border-radius: 12px;
-      border: 1px solid var(--border-subtle);
-      background: #fff;
-      color: var(--ink-primary);
-      font-size: 1.25rem;
-      cursor: pointer;
-      place-items: center;
-      transition: transform 0.25s var(--ease-spring);
-    }
-    .mobile-burger:active {
-      transform: scale(0.9);
-    }
-
-    /* Trading Platform Grade Animated Buttons */
-    .btn-trade {
-      position: relative;
-      overflow: hidden;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 14px 26px;
-      border-radius: 13px;
-      font-size: 0.94rem;
-      font-weight: 600;
-      border: none;
-      cursor: pointer;
-      transition: transform 0.3s var(--ease-spring), box-shadow 0.3s ease, background 0.3s ease;
-      user-select: none;
-    }
-
-    .btn-trade::before {
-      content: '';
-      position: absolute;
-      top: 0;
-      left: -120%;
-      width: 60%;
-      height: 100%;
-      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.35), transparent);
-      transform: skewX(-22deg);
-      transition: left 0.65s var(--ease-out-expo);
-    }
-    .btn-trade:hover::before {
-      left: 140%;
-    }
-    .btn-trade:hover {
-      transform: translateY(-2.5px);
-    }
-    .btn-trade:active {
-      transform: translateY(1px) scale(0.97);
-    }
-
-    .btn-primary {
-      background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
-      color: #fff;
-      box-shadow: 0 10px 24px -6px rgba(29, 78, 216, 0.42);
-    }
-    .btn-primary:hover {
-      box-shadow: 0 14px 28px -6px rgba(29, 78, 216, 0.55);
-    }
-
-    .btn-glass {
-      background: rgba(255, 255, 255, 0.88);
-      color: var(--ink-primary);
-      border: 1px solid rgba(15, 23, 42, 0.12);
-      box-shadow: var(--shadow-card);
-    }
-    .btn-glass:hover {
-      background: #ffffff;
-      border-color: var(--brand-blue);
-    }
-
-    .btn-arrow {
-      display: inline-block;
-      transition: transform 0.3s var(--ease-spring);
-    }
-    .btn-trade:hover .btn-arrow {
-      transform: translateX(4px);
-    }
-
-    .ripple-wave {
-      position: absolute;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.45);
-      transform: scale(0);
-      animation: rippleAnim 0.6s linear;
-      pointer-events: none;
-    }
-    @keyframes rippleAnim {
-      to { transform: scale(4); opacity: 0; }
-    }
-
-    /* Page Transitions & Reveal Animations */
-    #page-viewport {
-      padding-top: 28px;
-      padding-bottom: 40px;
-      min-height: 72vh;
-    }
-
-    .page-enter {
-      animation: pageSlideUp 0.52s var(--ease-out-expo) forwards;
-    }
-    @keyframes pageSlideUp {
-      from { opacity: 0; transform: translateY(18px) scale(0.992); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .reveal-item {
-      opacity: 0;
-      transform: translateY(20px);
-      transition: opacity 0.6s var(--ease-out-expo), transform 0.6s var(--ease-out-expo);
-    }
-    .reveal-item.is-visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* Frosted Glass Cards */
-    .glass-panel {
-      background: var(--surface-glass);
-      backdrop-filter: blur(18px);
-      -webkit-backdrop-filter: blur(18px);
-      border: 1px solid var(--border-glass);
-      border-radius: 22px;
-      padding: 32px;
-      box-shadow: var(--shadow-ambient);
-      transition: transform 0.35s var(--ease-out-expo), box-shadow 0.35s ease, border-color 0.3s ease;
-    }
-    .glass-panel:hover {
-      border-color: rgba(29, 78, 216, 0.22);
-      box-shadow: 0 24px 50px -15px rgba(11, 19, 43, 0.11);
-    }
-
-    .pill-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      padding: 6px 14px;
-      border-radius: 99px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      background: #eff6ff;
-      color: var(--brand-blue);
-      border: 1px solid #dbeafe;
-      margin-bottom: 16px;
-    }
-    .pill-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--brand-emerald);
-      box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.2);
-    }
-
-    h1 {
-      font-size: clamp(2rem, 4.2vw, 3.1rem);
-      font-weight: 800;
-      color: var(--ink-primary);
-      line-height: 1.16;
-      letter-spacing: -0.03em;
-      margin-bottom: 18px;
-    }
-
-    h2 {
-      font-size: clamp(1.5rem, 2.8vw, 2.1rem);
-      font-weight: 800;
-      color: var(--ink-primary);
-      letter-spacing: -0.02em;
-      margin-bottom: 12px;
-    }
-
-    h3 {
-      font-size: 1.18rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-      margin-bottom: 8px;
-    }
-
-    .mono {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.25fr 0.95fr;
-      gap: 28px;
-      align-items: center;
-    }
-
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 22px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
-      gap: 24px;
-    }
-
-    /* Interactive Risk & Position Sizing Simulator */
-    .terminal-box {
-      background: #ffffff;
-      border: 1px solid rgba(15, 23, 42, 0.09);
-      border-radius: 18px;
-      padding: 22px;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 1), 0 12px 30px rgba(15, 23, 42, 0.05);
-    }
-
-    .terminal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding-bottom: 14px;
-      margin-bottom: 16px;
-      border-bottom: 1px solid #f1f5f9;
-    }
-
-    .metric-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-top: 14px;
-    }
-
-    .metric-cell {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 12px;
-      text-align: center;
-      transition: transform 0.25s var(--ease-spring), border-color 0.25s ease;
-    }
-    .metric-cell:hover {
-      transform: translateY(-2px);
-      border-color: var(--brand-blue);
-    }
-    .metric-cell span {
-      display: block;
-      font-size: 0.72rem;
-      color: var(--ink-muted);
-      font-weight: 600;
-    }
-    .metric-cell strong {
-      font-family: 'JetBrains Mono', monospace;
-      font-size: 1.05rem;
-      color: var(--ink-primary);
-    }
-
-    input[type="range"] {
-      -webkit-appearance: none;
-      width: 100%;
-      height: 6px;
-      background: #e2e8f0;
-      border-radius: 99px;
-      outline: none;
-      margin: 12px 0;
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      width: 20px;
-      height: 20px;
-      border-radius: 50%;
-      background: var(--brand-blue);
-      cursor: pointer;
-      border: 3px solid #fff;
-      box-shadow: 0 2px 8px rgba(29, 78, 216, 0.4);
-      transition: transform 0.2s var(--ease-spring);
-    }
-    input[type="range"]::-webkit-slider-thumb:hover {
-      transform: scale(1.2);
-    }
-
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin: 20px 0 26px;
-    }
-    .filter-chip {
-      padding: 9px 18px;
-      border-radius: 11px;
-      border: 1px solid #cbd5e1;
-      background: rgba(255, 255, 255, 0.8);
-      font-size: 0.85rem;
-      font-weight: 600;
-      color: var(--ink-secondary);
-      cursor: pointer;
-      transition: all 0.25s var(--ease-spring);
-    }
-    .filter-chip:hover {
-      border-color: var(--brand-blue);
-      color: var(--brand-blue);
-    }
-    .filter-chip.active {
-      background: var(--ink-primary);
-      color: #fff;
-      border-color: var(--ink-primary);
-      transform: translateY(-1px);
-    }
-
-    .topic-list {
-      list-style: none;
-      margin: 16px 0 22px;
-    }
-    .topic-list li {
-      padding: 9px 0;
-      border-bottom: 1px dashed #e2e8f0;
-      font-size: 0.9rem;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-    }
-    .topic-list li::before {
-      content: '→';
-      color: var(--brand-blue);
-      font-weight: 800;
-    }
-
-    .field-group {
-      margin-bottom: 16px;
-    }
-    .field-group label {
-      display: block;
-      font-size: 0.84rem;
-      font-weight: 600;
-      color: var(--ink-primary);
-      margin-bottom: 6px;
-    }
-    .field-control {
-      width: 100%;
-      padding: 13px 16px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      background: rgba(255, 255, 255, 0.92);
-      font-family: inherit;
-      font-size: 0.94rem;
-      color: var(--ink-primary);
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .field-control:focus {
-      outline: none;
-      border-color: var(--brand-blue);
-      box-shadow: 0 0 0 4px rgba(29, 78, 216, 0.12);
-    }
-
-    .acc-card {
-      background: rgba(255, 255, 255, 0.85);
-      border: 1px solid #e2e8f0;
-      border-radius: 15px;
-      margin-bottom: 12px;
-      overflow: hidden;
-      transition: border-color 0.25s ease;
-    }
-    .acc-card.open {
-      border-color: var(--brand-blue);
-    }
-    .acc-head {
-      width: 100%;
-      padding: 18px 22px;
-      background: none;
-      border: none;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      text-align: left;
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: var(--ink-primary);
-      cursor: pointer;
-    }
-    .acc-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: #f1f5f9;
-      display: grid;
-      place-items: center;
-      font-family: 'JetBrains Mono', monospace;
-      transition: transform 0.35s var(--ease-spring), background 0.25s ease;
-    }
-    .acc-card.open .acc-icon {
-      transform: rotate(45deg);
-      background: var(--brand-blue);
-      color: #fff;
-    }
-    .acc-body {
-      max-height: 0;
-      overflow: hidden;
-      transition: max-height 0.4s var(--ease-out-expo), padding 0.3s ease;
-      padding: 0 22px;
-      color: var(--ink-secondary);
-      font-size: 0.92rem;
-    }
-    .acc-card.open .acc-body {
-      max-height: 220px;
-      padding: 0 22px 18px;
-    }
-
-    .site-footer {
-      background: #0b132b;
-      color: #cbd5e1;
-      padding: 48px 0 32px;
-      margin-top: 64px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-    }
-    .sebi-notice {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-      border-left: 4px solid #34d399;
-      border-radius: 14px;
-      padding: 18px 20px;
-      font-size: 0.83rem;
-      line-height: 1.7;
-      margin-bottom: 28px;
-    }
-    .footer-meta {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 14px;
-      font-size: 0.82rem;
-      color: #94a3b8;
-    }
-
-    @media (max-width: 860px) {
-      .hero-grid {
-        grid-template-columns: 1fr;
-      }
-      .mobile-burger {
-        display: grid;
-      }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 82px;
-        left: 16px;
-        right: 16px;
-        flex-direction: column;
-        align-items: stretch;
-        background: rgba(255, 255, 255, 0.97);
-        backdrop-filter: blur(20px);
-        padding: 12px;
-        border-radius: 18px;
-        box-shadow: 0 24px 48px rgba(11, 19, 43, 0.18);
-        border: 1px solid #e2e8f0;
-      }
-      .nav-links.mobile-open {
-        display: flex;
-        animation: pageSlideUp 0.3s var(--ease-out-expo);
-      }
-      .nav-pill {
-        display: none;
-      }
-      .nav-btn.active {
-        background: var(--ink-primary);
-      }
-      .glass-panel {
-        padding: 22px;
-      }
-    }
-  </style>
+        .car-card-active {
+            border: 2px solid #2563eb !important;
+            background: rgba(239, 246, 255, 0.9) !important;
+            transform: translateY(-3px);
+        }
+    </style>
 </head>
-<body>
-  <canvas id="bg-grid-canvas"></canvas>
-  <div class="ambient-glow glow-left"></div>
-  <div class="ambient-glow glow-right"></div>
+<body class="antialiased selection:bg-blue-600 selection:text-white">
 
-  <div class="reg-strip">
-    <strong>SEBI COMPLIANCE DISCLOSURE:</strong> Aryan Trading Classes is strictly a Financial Literacy & Option Derivatives Training Institute. No Stock Tips, PMS, or Advisory Services.
-  </div>
-
-  <header class="navbar-wrap">
-    <div class="navbar">
-      <div class="logo-lockup" data-route="home">
-        <div class="logo-mark">AT</div>
-        <div class="logo-text">
-          <span>Aryan Trading Classes</span>
-          <span>Derivatives Academy India</span>
+    <!-- Top Trust Strip -->
+    <div class="bg-slate-900 text-white text-xs py-2 px-4">
+        <div class="max-w-7xl mx-auto flex flex-wrap justify-between items-center gap-2">
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-1.5 text-emerald-400 font-medium">
+                    <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> MSME Registered Travel Agency
+                </span>
+                <span class="hidden sm:flex items-center gap-1.5 text-slate-300">
+                    <i data-lucide="clock" class="w-3.5 h-3.5 text-blue-400"></i> 24/7 Outstation & Local Cab Booking
+                </span>
+            </div>
+            <div class="flex items-center gap-4 font-medium">
+                <a href="tel:+919876543210" class="hover:text-blue-400 transition flex items-center gap-1">
+                    <i data-lucide="phone-call" class="w-3.5 h-3.5 text-blue-400"></i> +91 98765 43210
+                </a>
+            </div>
         </div>
-      </div>
-      <nav class="nav-links" id="nav-links">
-        <div class="nav-pill" id="nav-pill"></div>
-      </nav>
-      <button class="mobile-burger" id="mobile-burger" aria-label="Menu">☰</button>
     </div>
-  </header>
 
-  <main id="page-viewport" class="shell"></main>
+    <!-- Sticky Glass Navbar -->
+    <header class="glass-nav sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+            <a href="#" class="flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-lg shadow-blue-600/25">
+                    <i data-lucide="car-front" class="w-6 h-6"></i>
+                </div>
+                <div>
+                    <span class="text-xl font-extrabold tracking-tight text-slate-900 block leading-none">SHIV TRAVELS</span>
+                    <span class="text-[11px] font-semibold text-blue-600 tracking-widest uppercase">Car Rental & Tours</span>
+                </div>
+            </a>
 
-  <footer class="site-footer" id="site-footer"></footer>
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold text-slate-600">
+                <a href="#home" class="hover:text-blue-600 transition">Home</a>
+                <a href="#calculator" class="hover:text-blue-600 transition">Fare Check</a>
+                <a href="#fleet" class="hover:text-blue-600 transition">Our Cars & Rent</a>
+                <a href="#founder" class="hover:text-blue-600 transition">Founder & About</a>
+                <a href="#contact" class="hover:text-blue-600 transition">Contact</a>
+            </nav>
 
-  <script>
-    /* ==========================================================================
-       1. ARYAN TRADING CLASSES CONFIGURATION (Address, Phone, Udyam Edit Karein)
-       ========================================================================== */
-    const INSTITUTE = {
-      name: "Aryan Trading Classes",
-      shortName: "Aryan Trading",
-      address: "2nd Floor, Trade Plaza, Station Road, India",
-      phone: "+91 98765 43210",
-      email: "admissions@aryantradingclasses.in",
-      udyam: "UDYAM-XX-00-0000000",
-      routes: [
-        { id: "home", label: "Overview" },
-        { id: "curriculum", label: "Option Modules" },
-        { id: "compliance", label: "About & Policies" },
-        { id: "faq", label: "Student FAQ" },
-        { id: "admissions", label: "Admissions" }
-      ],
-      modules: [
-        {
-          id: "mod-1",
-          category: "foundation",
-          code: "MOD-01",
-          tag: "Foundation • 4 Weeks",
-          title: "Indian Index Derivatives & Market Mechanics",
-          subtitle: "Designed for beginners transitioning from equity cash markets to NIFTY & BANKNIFTY option contracts.",
-          topics: [
-            "NSE & BSE Index Option Contract Specifications & Lot Dynamics",
-            "Intrinsic Value vs Time Value (Extrinsic Premium Breakdown)",
-            "Moneyness Selection: ITM, ATM, and OTM Strike Behavior",
-            "Weekly & Monthly Expiry Settlement Rules in Indian Markets"
-          ]
-        },
-        {
-          id: "mod-2",
-          category: "core",
-          code: "MOD-02",
-          tag: "Core Quantitative • 6 Weeks",
-          title: "Option Greeks, India VIX & Open Interest Analysis",
-          subtitle: "Learn how institutional desks read option chains, volatility skew, and time decay.",
-          topics: [
-            "Practical Application of Delta, Gamma, Theta & Vega",
-            "India VIX & Implied Volatility (IV) Percentile Assessment",
-            "Decoding Option Chain: Long Buildup, Short Covering & Writing Zones",
-            "Multi-Timeframe Price Action & Institutional Liquidity Levels"
-          ]
-        },
-        {
-          id: "mod-3",
-          category: "hedging",
-          code: "MOD-03",
-          tag: "Risk Architecture • 4 Weeks",
-          title: "Defined-Risk Spreads & Capital Preservation",
-          subtitle: "Mathematical position sizing and non-directional hedging frameworks.",
-          topics: [
-            "Bull Call, Bear Put & Iron Condor Payoff Construction",
-            "Margin Management & Drawdown Control Protocols",
-            "Rule-Based Trade Journaling & Statistical Expectancy",
-            "Behavioral Discipline & Eliminating Impulse Execution"
-          ]
-        }
-      ],
-      faqs: [
-        {
-          q: "Does Aryan Trading Classes provide live buy/sell calls, Telegram tips, or guaranteed profit schemes?",
-          a: "Strictly No. Aryan Trading Classes is an educational skill-training academy. We teach students how to read NSE Option Chains, calculate Greeks, and manage risk independently. We never issue buy/sell recommendations."
-        },
-        {
-          q: "Why is SEBI registration not applicable to Aryan Trading Classes?",
-          a: "Under SEBI (Investment Advisers) and (Research Analysts) regulations, registration is required for entities providing stock/option tips or portfolio advisory. Because Aryan Trading Classes strictly conducts classroom and online educational training without advisory services, it operates as a registered MSME educational institution."
-        },
-        {
-          q: "Are classes available in both Hindi and English?",
-          a: "Yes. Our live interactive cohorts are conducted in simple Hinglish (Hindi + English) with clean English study handbooks and payoff worksheets."
-        },
-        {
-          q: "What is the fee refund and batch transfer policy?",
-          a: "Prospective students can attend a free orientation session before enrolling. Once enrolled, students may request a full refund within 5 days of batch commencement if less than 2 live sessions have been attended."
-        }
-      ]
-    };
-
-    /* ==========================================================================
-       2. SUBTLE INTERACTIVE CANVAS BACKGROUND
-       ========================================================================== */
-    (function initGridCanvas() {
-      const canvas = document.getElementById("bg-grid-canvas");
-      const ctx = canvas.getContext("2d");
-      let w, h, mouse = { x: -1000, y: -1000 };
-
-      function resize() {
-        w = canvas.width = window.innerWidth;
-        h = canvas.height = window.innerHeight;
-      }
-      window.addEventListener("resize", resize);
-      window.addEventListener("mousemove", (e) => {
-        mouse.x = e.clientX;
-        mouse.y = e.clientY;
-      });
-      resize();
-
-      function draw() {
-        ctx.clearRect(0, 0, w, h);
-        const step = 44;
-
-        for (let x = 0; x < w; x += step) {
-          for (let y = 0; y < h; y += step) {
-            const dist = Math.hypot(mouse.x - x, mouse.y - y);
-            const alpha = dist < 160 ? 0.16 * (1 - dist / 160) + 0.035 : 0.035;
-            ctx.fillStyle = `rgba(29, 78, 216, ${alpha})`;
-            ctx.fillRect(x, y, 1.5, 1.5);
-          }
-        }
-        requestAnimationFrame(draw);
-      }
-      draw();
-    })();
-
-    /* ==========================================================================
-       3. DYNAMIC 5-PAGE VIEWS
-       ========================================================================== */
-    const PAGES = {
-      home: () => `
-        <section class="glass-panel hero-grid reveal-item">
-          <div>
-            <div class="pill-tag"><span class="pill-dot"></span> MSME Registered Financial Education • India</div>
-            <h1>Learn Option Derivatives With Mathematical Clarity & Risk Discipline.</h1>
-            <p style="font-size:1.02rem; color:var(--ink-secondary); margin-bottom:24px; max-width:580px;">
-              Welcome to <strong>${INSTITUTE.name}</strong>—a structured learning ecosystem for Indian market participants. Understand NIFTY & BANKNIFTY option mechanics, Volatility, Option Greeks, and position sizing with zero false promises.
-            </p>
-            <div style="display:flex; flex-wrap:wrap; gap:12px;">
-              <button class="btn-trade btn-primary" data-route="curriculum">
-                Explore Course Modules <span class="btn-arrow">→</span>
-              </button>
-              <button class="btn-trade btn-glass" data-route="admissions">
-                Book Free Orientation
-              </button>
+            <div class="flex items-center gap-3">
+                <a href="#booking-box" class="bg-blue-600 hover:bg-blue-700 text-white text-sm font-semibold px-5 py-2.5 rounded-xl shadow-md shadow-blue-600/20 transition flex items-center gap-2">
+                    <span>Book Now</span>
+                    <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
             </div>
-            <div style="display:flex; gap:24px; margin-top:28px; padding-top:20px; border-top:1px solid var(--border-subtle); flex-wrap:wrap;">
-              <div>
-                <strong class="mono" style="font-size:1.25rem; color:var(--ink-primary);">14 Weeks</strong>
-                <div style="font-size:0.78rem; color:var(--ink-muted);">Structured Syllabus</div>
-              </div>
-              <div>
-                <strong class="mono" style="font-size:1.25rem; color:var(--ink-primary);">100% Live</strong>
-                <div style="font-size:0.78rem; color:var(--ink-muted);">Interactive Concept Labs</div>
-              </div>
-              <div>
-                <strong class="mono" style="font-size:1.25rem; color:var(--brand-emerald);">Zero Tips</strong>
-                <div style="font-size:0.78rem; color:var(--ink-muted);">Pure Analytical Skill</div>
-              </div>
-            </div>
-          </div>
+        </div>
+    </header>
 
-          <div class="terminal-box">
-            <div class="terminal-header">
-              <div>
-                <span style="font-size:0.72rem; font-weight:700; color:var(--brand-blue); text-transform:uppercase;">Interactive Learning Lab</span>
-                <h3 style="margin:0; font-size:1.05rem;">Position Sizing & Drawdown Simulator</h3>
-              </div>
-              <span class="mono" style="font-size:0.75rem; background:#ecfdf5; color:#059669; padding:4px 9px; border-radius:6px; font-weight:700;">EDU-TOOL</span>
+    <!-- 1. HERO SECTION & INSTANT FARE SELECTOR -->
+    <section id="home" class="pt-10 pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="grid lg:grid-cols-12 gap-10 items-center">
+            
+            <!-- Left Content -->
+            <div class="lg:col-span-6 space-y-6">
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-blue-50 border border-blue-200 text-blue-700 text-xs font-bold">
+                    <span class="w-2 h-2 rounded-full bg-blue-600 animate-ping"></span>
+                    Clean AC Cabs • Experienced Drivers • Best Rates
+                </div>
+
+                <h1 class="text-4xl sm:text-5xl font-extrabold text-slate-900 leading-[1.15] tracking-tight">
+                    Comfortable & Reliable <span class="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-indigo-600">Outstation Cabs</span> For Every Journey.
+                </h1>
+
+                <p class="text-slate-600 text-base sm:text-lg leading-relaxed">
+                    Planning a trip from <strong>Kolkata to Ranchi</strong>, Dhanbad, Patna, or Jamshedpur? Book well-maintained sedans, SUVs, and family cars at affordable per-km rates.
+                </p>
+
+                <!-- Simple Realistic Highlights -->
+                <div class="grid grid-cols-3 gap-3 pt-2">
+                    <div class="glass-card p-3.5 rounded-2xl">
+                        <p class="text-xl sm:text-2xl font-extrabold text-slate-900">24/7</p>
+                        <p class="text-xs text-slate-500 font-medium">Cab Availability</p>
+                    </div>
+                    <div class="glass-card p-3.5 rounded-2xl">
+                        <p class="text-xl sm:text-2xl font-extrabold text-blue-600">AC</p>
+                        <p class="text-xs text-slate-500 font-medium">Clean Vehicles</p>
+                    </div>
+                    <div class="glass-card p-3.5 rounded-2xl">
+                        <p class="text-xl sm:text-2xl font-extrabold text-slate-900">Easy</p>
+                        <p class="text-xs text-slate-500 font-medium">WhatsApp Booking</p>
+                    </div>
+                </div>
             </div>
 
-            <div class="field-group">
-              <div style="display:flex; justify-content:space-between; font-size:0.84rem;">
-                <span>Practice Capital Allocation</span>
-                <strong class="mono" id="sim-cap-label">₹1,50,000</strong>
-              </div>
-              <input type="range" id="sim-cap" min="25000" max="1000000" step="25000" value="150000" />
+            <!-- Right Interactive Route & Auto-Select Calculator -->
+            <div id="calculator" class="lg:col-span-6">
+                <div class="glass-card rounded-3xl p-6 sm:p-8 border border-white shadow-xl">
+                    <div class="flex items-center justify-between mb-6">
+                        <div>
+                            <h2 class="text-xl font-bold text-slate-900">Check Route & Estimated Fare</h2>
+                            <p class="text-xs text-slate-500 mt-0.5">Select your route & car to auto-fill the booking form</p>
+                        </div>
+                        <span class="px-3 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs font-bold">Instant Quote</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <!-- Trip Type -->
+                        <div class="grid grid-cols-2 gap-2 p-1 bg-slate-100 rounded-xl">
+                            <button type="button" id="btn-oneway" onclick="setTripType('One-Way Drop')" class="py-2 text-xs font-bold rounded-lg bg-white text-blue-600 shadow-sm transition">One-Way Drop</button>
+                            <button type="button" id="btn-round" onclick="setTripType('Round Trip')" class="py-2 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition">Round Trip</button>
+                        </div>
+
+                        <!-- From & To Selection -->
+                        <div class="grid sm:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Pickup City</label>
+                                <select id="pickupCity" onchange="calculateFare()" class="glass-input w-full px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-800">
+                                    <option value="Kolkata" selected>Kolkata</option>
+                                    <option value="Ranchi">Ranchi</option>
+                                    <option value="Dhanbad">Dhanbad</option>
+                                    <option value="Patna">Patna</option>
+                                    <option value="Jamshedpur">Jamshedpur</option>
+                                    <option value="Bokaro">Bokaro</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-bold text-slate-700 mb-1.5">Drop City</label>
+                                <select id="dropCity" onchange="calculateFare()" class="glass-input w-full px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-800">
+                                    <option value="Ranchi" selected>Ranchi</option>
+                                    <option value="Kolkata">Kolkata</option>
+                                    <option value="Dhanbad">Dhanbad</option>
+                                    <option value="Patna">Patna</option>
+                                    <option value="Jamshedpur">Jamshedpur</option>
+                                    <option value="Deoghar">Deoghar</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <!-- Vehicle Selection -->
+                        <div>
+                            <label class="block text-xs font-bold text-slate-700 mb-1.5">Select Car</label>
+                            <select id="carSelect" onchange="calculateFare()" class="glass-input w-full px-3.5 py-3 rounded-xl text-sm font-semibold text-slate-800">
+                                <option value="Swift Dzire (4+1 AC)" data-rate="12" selected>Maruti Swift Dzire (4+1 Seater • AC) — ₹12/km</option>
+                                <option value="Maruti Ertiga (6+1 AC)" data-rate="15">Maruti Ertiga (6+1 Seater • AC) — ₹15/km</option>
+                                <option value="Toyota Innova Crysta (7+1 AC)" data-rate="19">Toyota Innova Crysta (7+1 Seater • AC) — ₹19/km</option>
+                                <option value="Tempo Traveller (17 Seater)" data-rate="26">Force Tempo Traveller (17 Seater) — ₹26/km</option>
+                            </select>
+                        </div>
+
+                        <!-- Dynamic Output Summary Box -->
+                        <div class="p-4 rounded-2xl bg-gradient-to-r from-blue-600 to-indigo-600 text-white flex flex-wrap items-center justify-between gap-4">
+                            <div>
+                                <p class="text-xs text-blue-100 font-medium" id="routeDisplay">Kolkata → Ranchi (One-Way Drop)</p>
+                                <p class="text-2xl font-extrabold mt-0.5" id="fareDisplay">₹4,800 <span class="text-xs font-normal text-blue-100">(Approx. 400 km)</span></p>
+                                <p class="text-[11px] text-blue-100 mt-1" id="carDisplay">Car: Swift Dzire (4+1 AC)</p>
+                            </div>
+                            <a href="#booking-box" onclick="syncToBookingForm()" class="bg-white text-blue-700 hover:bg-blue-50 font-bold text-xs px-4 py-3 rounded-xl shadow-md transition">
+                                Book This Cab →
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <div class="field-group">
-              <div style="display:flex; justify-content:space-between; font-size:0.84rem;">
-                <span>Risk Per Setup (%)</span>
-                <strong class="mono" id="sim-risk-label">1.5%</strong>
-              </div>
-              <input type="range" id="sim-risk" min="0.5" max="5" step="0.5" value="1.5" />
+        </div>
+    </section>
+
+    <!-- 2. FLEET & RENT DETAILS SECTION -->
+    <section id="fleet" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-12">
+            <span class="text-xs font-bold uppercase tracking-widest text-blue-600">Our Cars & Rent Details</span>
+            <h2 class="text-3xl sm:text-4xl font-extrabold text-slate-900 mt-2">Choose Your Car & Check Tariff</h2>
+            <p class="text-slate-600 text-sm mt-3">Click any car to auto-select it in the booking form below. Toll & parking charges extra as per actual.</p>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Car 1: Swift Dzire -->
+            <div onclick="quickSelectCar('Swift Dzire (4+1 AC)', this)" class="fleet-item glass-card rounded-3xl p-6 cursor-pointer transition hover:shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 text-xs font-bold">Popular</span>
+                        <span class="text-xs font-bold text-slate-500">4+1 Seats</span>
+                    </div>
+                    <div class="h-28 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
+                        <i data-lucide="car" class="w-14 h-14 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Swift Dzire</h3>
+                    <p class="text-xs text-slate-500 mt-1">Full AC • Comfortable Sedan • 2 Bags</p>
+                    
+                    <div class="mt-4 pt-4 border-t border-slate-200/70 space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Outstation Rate:</span>
+                            <span class="font-bold text-slate-900">₹12 / km</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Local (8Hr / 80km):</span>
+                            <span class="font-bold text-slate-900">₹1,800</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Driver Allowance:</span>
+                            <span class="font-bold text-slate-900">₹300 / day</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="mt-5 w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-blue-600 transition">Select Swift Dzire</button>
             </div>
 
-            <div class="metric-row">
-              <div class="metric-cell">
-                <span>Max Stop-Loss</span>
-                <strong id="sim-sl">₹2,250</strong>
-              </div>
-              <div class="metric-cell">
-                <span>1:2 Target Frame</span>
-                <strong id="sim-tgt" style="color:var(--brand-emerald);">₹4,500</strong>
-              </div>
-              <div class="metric-cell">
-                <span>10-Loss Buffer</span>
-                <strong id="sim-buf">85.0%</strong>
-              </div>
-            </div>
-            <p style="font-size:0.75rem; color:var(--ink-muted); margin-top:12px;">
-              *Illustrative risk-management math for classroom demonstration only.
-            </p>
-          </div>
-        </section>
-
-        <section style="margin-top:28px;" class="grid-3">
-          <div class="glass-panel reveal-item">
-            <div class="pill-tag">01 • Quantitative</div>
-            <h3>Option Chain & OI Architecture</h3>
-            <p style="font-size:0.92rem;">Understand how support and resistance zones form through institutional option writing and implied volatility shifts.</p>
-          </div>
-          <div class="glass-panel reveal-item">
-            <div class="pill-tag">02 • Hedging</div>
-            <h3>Defined-Risk Spread Models</h3>
-            <p style="font-size:0.92rem;">Move beyond naked option buying. Study multi-leg vertical spreads and iron condors with pre-defined maximum loss.</p>
-          </div>
-          <div class="glass-panel reveal-item">
-            <div class="pill-tag">03 • Compliance</div>
-            <h3>Transparent Ethical Pedagogy</h3>
-            <p style="font-size:0.92rem;">No screenshot marketing, no profit guarantees. Every session focuses on repeatable analysis and capital safety.</p>
-          </div>
-        </section>
-      `,
-
-      curriculum: () => `
-        <section class="glass-panel reveal-item">
-          <div class="pill-tag">Academic Curriculum • 2026 Cohort</div>
-          <h2>${INSTITUTE.name} — Option Trading Modules</h2>
-          <p style="max-width:680px; color:var(--ink-secondary);">
-            Filter modules below by skill level. Each program includes live interactive classes, option payoff sheet templates, and post-market case studies.
-          </p>
-
-          <div class="filter-bar" id="module-filters">
-            <button class="filter-chip active" data-filter="all">All Modules (3)</button>
-            <button class="filter-chip" data-filter="foundation">Foundation</button>
-            <button class="filter-chip" data-filter="core">Option Greeks & OI</button>
-            <button class="filter-chip" data-filter="hedging">Hedging & Risk</button>
-          </div>
-
-          <div class="grid-3" id="modules-grid">
-            ${renderModuleCards("all")}
-          </div>
-        </section>
-      `,
-
-      compliance: () => `
-        <section class="glass-panel reveal-item">
-          <div class="pill-tag">Institutional Governance & Legal</div>
-          <h2>About ${INSTITUTE.name}</h2>
-          <p style="max-width:760px; margin-bottom:24px;">
-            Founded to elevate financial literacy across India, ${INSTITUTE.name} bridges the gap between theoretical finance and practical derivatives risk management. We strictly adhere to regulatory guidelines by separating education from investment advisory.
-          </p>
-
-          <div class="grid-2">
-            <div class="terminal-box">
-              <h3>Registered Entity Details</h3>
-              <ul class="topic-list">
-                <li><strong>Institute Name:</strong> ${INSTITUTE.name}</li>
-                <li><strong>MSME Udyam Registration:</strong> <span class="mono">${INSTITUTE.udyam}</span></li>
-                <li><strong>Training Center:</strong> ${INSTITUTE.address}</li>
-                <li><strong>Official Desk:</strong> ${INSTITUTE.email}</li>
-              </ul>
+            <!-- Car 2: Ertiga -->
+            <div onclick="quickSelectCar('Maruti Ertiga (6+1 AC)', this)" class="fleet-item glass-card rounded-3xl p-6 cursor-pointer transition hover:shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 text-xs font-bold">Family SUV</span>
+                        <span class="text-xs font-bold text-slate-500">6+1 Seats</span>
+                    </div>
+                    <div class="h-28 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
+                        <i data-lucide="car-front" class="w-14 h-14 text-emerald-600"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Maruti Ertiga</h3>
+                    <p class="text-xs text-slate-500 mt-1">Roof AC • Spacious Legroom • Luggage Carrier</p>
+                    
+                    <div class="mt-4 pt-4 border-t border-slate-200/70 space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Outstation Rate:</span>
+                            <span class="font-bold text-slate-900">₹15 / km</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Local (8Hr / 80km):</span>
+                            <span class="font-bold text-slate-900">₹2,400</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Driver Allowance:</span>
+                            <span class="font-bold text-slate-900">₹350 / day</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="mt-5 w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-blue-600 transition">Select Ertiga</button>
             </div>
 
-            <div class="terminal-box">
-              <h3>Code of Conduct & Policies</h3>
-              <ul class="topic-list">
-                <li><strong>Non-Advisory Declaration:</strong> We do not manage client funds, share demat credentials, or provide buy/sell calls.</li>
-                <li><strong>Privacy Protection:</strong> Student data submitted on this portal is used strictly for academic counseling and never shared with third parties.</li>
-                <li><strong>Refund Policy:</strong> Full fee refund available within 5 days of batch start if fewer than 2 classes are attended.</li>
-              </ul>
+            <!-- Car 3: Innova Crysta -->
+            <div onclick="quickSelectCar('Toyota Innova Crysta (7+1 AC)', this)" class="fleet-item glass-card rounded-3xl p-6 cursor-pointer transition hover:shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-700 text-xs font-bold">Premium</span>
+                        <span class="text-xs font-bold text-slate-500">7+1 Seats</span>
+                    </div>
+                    <div class="h-28 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
+                        <i data-lucide="shield" class="w-14 h-14 text-amber-600"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Innova Crysta</h3>
+                    <p class="text-xs text-slate-500 mt-1">Captain Seats • Dual AC • Long Route Comfort</p>
+                    
+                    <div class="mt-4 pt-4 border-t border-slate-200/70 space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Outstation Rate:</span>
+                            <span class="font-bold text-slate-900">₹19 / km</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Local (8Hr / 80km):</span>
+                            <span class="font-bold text-slate-900">₹3,200</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Driver Allowance:</span>
+                            <span class="font-bold text-slate-900">₹400 / day</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="mt-5 w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-blue-600 transition">Select Innova Crysta</button>
             </div>
-          </div>
-        </section>
-      `,
 
-      faq: () => `
-        <section class="glass-panel reveal-item">
-          <div class="pill-tag">Transparency Desk</div>
-          <h2>Frequently Asked Questions</h2>
-          <p style="margin-bottom:22px; color:var(--ink-secondary);">Clear answers regarding our teaching methodology, regulatory status, and batch structure at ${INSTITUTE.name}.</p>
-          <div id="faq-container">
-            ${INSTITUTE.faqs
-              .map(
-                (item, i) => `
-              <div class="acc-card ${i === 0 ? "open" : ""}">
-                <button class="acc-head">
-                  <span>${item.q}</span>
-                  <span class="acc-icon">+</span>
-                </button>
-                <div class="acc-body">${item.a}</div>
-              </div>
-            `
-              )
-              .join("")}
-          </div>
-        </section>
-      `,
+            <!-- Car 4: Tempo Traveller -->
+            <div onclick="quickSelectCar('Tempo Traveller (17 Seater)', this)" class="fleet-item glass-card rounded-3xl p-6 cursor-pointer transition hover:shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-2.5 py-1 rounded-lg bg-purple-50 text-purple-700 text-xs font-bold">Group & Wedding</span>
+                        <span class="text-xs font-bold text-slate-500">17 Seats</span>
+                    </div>
+                    <div class="h-28 rounded-2xl bg-slate-100 flex items-center justify-center mb-4">
+                        <i data-lucide="bus" class="w-14 h-14 text-purple-600"></i>
+                    </div>
+                    <h3 class="text-lg font-extrabold text-slate-900">Tempo Traveller</h3>
+                    <p class="text-xs text-slate-500 mt-1">Pushback Seats • AC • Group Tours & Events</p>
+                    
+                    <div class="mt-4 pt-4 border-t border-slate-200/70 space-y-2 text-xs">
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Outstation Rate:</span>
+                            <span class="font-bold text-slate-900">₹26 / km</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Local Full Day:</span>
+                            <span class="font-bold text-slate-900">₹5,500</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span class="text-slate-500">Driver Allowance:</span>
+                            <span class="font-bold text-slate-900">₹500 / day</span>
+                        </div>
+                    </div>
+                </div>
+                <button type="button" class="mt-5 w-full py-2.5 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-blue-600 transition">Select Traveller</button>
+            </div>
+        </div>
+    </section>
 
-      admissions: () => `
-        <div class="grid-2">
-          <section class="glass-panel reveal-item">
-            <div class="pill-tag">Batch Enrollment & Orientation</div>
-            <h2>Request Syllabus & Demo Session</h2>
-            <p style="margin-bottom:20px; font-size:0.93rem;">
-              Submit your details below. Our academic coordinator at ${INSTITUTE.name} will share upcoming weekend/weekday batch schedules and fee details.
-            </p>
-            <form id="admission-form">
-              <div class="field-group">
-                <label>Student Full Name *</label>
-                <input type="text" class="field-control" id="inp-name" placeholder="e.g. Aarav Sharma" required />
-              </div>
-              <div class="field-group">
-                <label>Mobile / WhatsApp Number *</label>
-                <input type="tel" class="field-control" id="inp-phone" placeholder="10-digit Indian mobile number" pattern="[0-9]{10}" required />
-              </div>
-              <div class="field-group">
-                <label>Preferred Track</label>
-                <select class="field-control" id="inp-track">
-                  <option>Complete 14-Week Derivatives Program (Modules 1–3)</option>
-                  <option>MOD-01: Index Derivatives Foundation</option>
-                  <option>MOD-02: Option Greeks & Volatility Lab</option>
-                  <option>MOD-03: Defined-Risk Spreads & Hedging</option>
-                </select>
-              </div>
-              <div class="field-group">
-                <label>Current Market Experience</label>
-                <select class="field-control" id="inp-exp">
-                  <option>Beginner (New to Options)</option>
-                  <option>Intermediate (6+ Months Equity/Index Experience)</option>
-                  <option>Working Professional Seeking Structured Risk Rules</option>
-                </select>
-              </div>
-              <button type="submit" class="btn-trade btn-primary" style="width:100%;">
-                Submit Orientation Request <span class="btn-arrow">→</span>
-              </button>
+    <!-- 3. AUTO-FILLED BOOKING FORM (GOOGLE SHEETS & WHATSAPP READY) -->
+    <section id="booking-box" class="py-12 px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+        <div class="glass-card rounded-3xl p-6 sm:p-10 border border-white shadow-2xl">
+            <div class="flex flex-wrap items-center justify-between gap-4 pb-6 border-b border-slate-200">
+                <div>
+                    <span class="text-xs font-bold text-blue-600 uppercase tracking-wider">Quick Inquiry & Booking</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Book Your Cab Online</h2>
+                </div>
+                <!-- Auto-Contact Pill -->
+                <div class="bg-blue-50 border border-blue-200 rounded-2xl px-4 py-2.5 text-right">
+                    <p class="text-[11px] font-bold text-blue-600 uppercase">Direct Booking Number</p>
+                    <a href="tel:+919876543210" class="text-sm font-extrabold text-slate-900">+91 98765 43210</a>
+                </div>
+            </div>
+
+            <form id="shivBookingForm" onsubmit="handleBookingSubmit(event)" class="mt-6 space-y-5">
+                <!-- Auto-Populated Summary Banner -->
+                <div class="grid sm:grid-cols-3 gap-4 p-4 rounded-2xl bg-slate-900 text-white">
+                    <div>
+                        <label class="text-[10px] uppercase tracking-wider text-slate-400 block">Selected Route</label>
+                        <input type="text" id="formRoute" name="route" readonly class="bg-transparent font-bold text-sm text-white w-full focus:outline-none" value="Kolkata to Ranchi (One-Way Drop)">
+                    </div>
+                    <div>
+                        <label class="text-[10px] uppercase tracking-wider text-slate-400 block">Selected Car</label>
+                        <input type="text" id="formVehicle" name="vehicle" readonly class="bg-transparent font-bold text-sm text-blue-400 w-full focus:outline-none" value="Swift Dzire (4+1 AC)">
+                    </div>
+                    <div>
+                        <label class="text-[10px] uppercase tracking-wider text-slate-400 block">Estimated Fare</label>
+                        <input type="text" id="formFare" name="estimated_fare" readonly class="bg-transparent font-bold text-sm text-emerald-400 w-full focus:outline-none" value="₹4,800 (400 km)">
+                    </div>
+                </div>
+
+                <!-- Customer Inputs -->
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Your Full Name *</label>
+                        <input type="text" id="custName" name="name" required placeholder="Enter your name" class="glass-input w-full px-4 py-3 rounded-xl text-sm font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Mobile / WhatsApp Number *</label>
+                        <input type="tel" id="custPhone" name="phone" required placeholder="Enter 10-digit mobile number" class="glass-input w-full px-4 py-3 rounded-xl text-sm font-medium">
+                    </div>
+                </div>
+
+                <div class="grid sm:grid-cols-2 gap-5">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Pickup Date *</label>
+                        <input type="date" id="travelDate" name="date" required class="glass-input w-full px-4 py-3 rounded-xl text-sm font-medium">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-700 mb-1.5">Pickup Time *</label>
+                        <input type="time" id="travelTime" name="time" required value="07:00" class="glass-input w-full px-4 py-3 rounded-xl text-sm font-medium">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Pickup Location / Landmark</label>
+                    <input type="text" id="pickupAddress" name="address" placeholder="e.g. Airport, Railway Station, or Home Address" class="glass-input w-full px-4 py-3 rounded-xl text-sm font-medium">
+                </div>
+
+                <!-- Submit Buttons -->
+                <div class="flex flex-col sm:flex-row gap-3 pt-2">
+                    <button type="submit" id="submitBtn" class="flex-1 bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-blue-600/25 transition flex items-center justify-center gap-2 text-sm">
+                        <i data-lucide="check-circle-2" class="w-5 h-5"></i>
+                        <span>Submit Booking Request</span>
+                    </button>
+                    <button type="button" onclick="sendToWhatsApp()" class="sm:w-auto bg-emerald-600 hover:bg-emerald-700 text-white font-bold py-3.5 px-6 rounded-xl shadow-lg shadow-emerald-600/20 transition flex items-center justify-center gap-2 text-sm">
+                        <i data-lucide="message-circle" class="w-5 h-5"></i>
+                        <span>Book on WhatsApp</span>
+                    </button>
+                </div>
+
+                <!-- Confirmation Status Message -->
+                <div id="statusAlert" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-sm font-semibold"></div>
             </form>
-            <div id="form-feedback" style="margin-top:14px; font-size:0.9rem; font-weight:600; color:var(--brand-emerald);"></div>
-          </section>
+        </div>
+    </section>
 
-          <section class="glass-panel reveal-item" style="display:flex; flex-direction:column; justify-content:space-between;">
+    <!-- 4. FOUNDER PROFILE & COMPANY ABOUT -->
+    <section id="founder" class="py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="glass-card rounded-3xl p-8 sm:p-12">
+            <div class="grid lg:grid-cols-12 gap-10 items-center">
+                <div class="lg:col-span-5">
+                    <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-800 to-blue-950 p-8 text-white relative overflow-hidden">
+                        <div class="w-16 h-16 rounded-2xl bg-blue-600 flex items-center justify-center text-2xl font-extrabold mb-6">
+                            ST
+                        </div>
+                        <span class="px-3 py-1 rounded-full bg-white/10 text-blue-300 text-xs font-semibold">Founder & Owner</span>
+                        <h3 class="text-2xl font-extrabold mt-3">Mr. Shiv Kumar</h3>
+                        <p class="text-slate-300 text-sm mt-1">Shiv Travels</p>
+                        
+                        <div class="mt-6 pt-6 border-t border-white/15 space-y-2.5 text-xs text-slate-300">
+                            <p class="flex items-center gap-2"><i data-lucide="badge-check" class="w-4 h-4 text-emerald-400"></i> MSME Registered Travel Enterprise</p>
+                            <p class="flex items-center gap-2"><i data-lucide="car" class="w-4 h-4 text-blue-400"></i> Well-Maintained AC Fleet</p>
+                            <p class="flex items-center gap-2"><i data-lucide="user-check" class="w-4 h-4 text-amber-400"></i> Experienced Highway Drivers</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-5">
+                    <span class="text-xs font-bold uppercase tracking-widest text-blue-600">About Shiv Travels</span>
+                    <h2 class="text-3xl font-extrabold text-slate-900">Your Trusted Travel Partner for Outstation & Local Rides.</h2>
+                    <p class="text-slate-600 text-sm sm:text-base leading-relaxed">
+                        <strong>Shiv Travels</strong> provides reliable, clean, and affordable taxi services for family trips, airport pickups, railway station transfers, and wedding bookings. We focus on punctual service, polite drivers, and clear per-kilometer pricing with no confusion.
+                    </p>
+
+                    <div class="grid sm:grid-cols-2 gap-4 pt-2">
+                        <div class="p-4 rounded-2xl bg-white/80 border border-slate-200/80">
+                            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                <i data-lucide="map-pin" class="w-4 h-4 text-blue-600"></i> Outstation & Airport Drops
+                            </h4>
+                            <p class="text-xs text-slate-500 mt-1">One-way and round-trip cabs available for Kolkata, Ranchi, Dhanbad, Patna, and nearby cities.</p>
+                        </div>
+                        <div class="p-4 rounded-2xl bg-white/80 border border-slate-200/80">
+                            <h4 class="font-bold text-slate-900 text-sm flex items-center gap-2">
+                                <i data-lucide="heart-handshake" class="w-4 h-4 text-blue-600"></i> Wedding & Group Bookings
+                            </h4>
+                            <p class="text-xs text-slate-500 mt-1">Multiple sedans, SUVs, and 17-seater Tempo Travellers available for events and family tours.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. CONTACT & FOOTER -->
+    <footer id="contact" class="bg-slate-950 text-slate-300 pt-16 pb-8 px-4 sm:px-6 lg:px-8 mt-10">
+        <div class="max-w-7xl mx-auto grid sm:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-slate-800">
             <div>
-              <div class="pill-tag">Academic Helpdesk</div>
-              <h3>Campus & Counseling Desk</h3>
-              <p style="font-size:0.92rem; margin-bottom:20px;">
-                Have questions before joining? Connect directly with our academic counseling team during market and evening hours.
-              </p>
-              <div class="terminal-box" style="margin-bottom:18px;">
-                <p style="margin-bottom:10px;"><strong>📍 Center:</strong> ${INSTITUTE.address}</p>
-                <p style="margin-bottom:10px;"><strong>📞 Phone:</strong> <span class="mono">${INSTITUTE.phone}</span></p>
-                <p><strong>✉️ Email:</strong> <span class="mono">${INSTITUTE.email}</span></p>
-              </div>
+                <h3 class="text-white text-xl font-extrabold tracking-tight">SHIV TRAVELS</h3>
+                <p class="text-xs text-slate-400 mt-3 leading-relaxed">
+                    Safe and comfortable cab rental service for outstation trips, airport transfers, and family tours across Jharkhand, West Bengal & Bihar.
+                </p>
+                <div class="mt-4 inline-flex items-center gap-2 px-3 py-1.5 rounded-lg bg-slate-900 border border-slate-800 text-xs text-emerald-400 font-semibold">
+                    <i data-lucide="shield-check" class="w-4 h-4"></i> MSME Registered Enterprise
+                </div>
             </div>
-            <div style="background:#eff6ff; border:1px solid #bfdbfe; padding:16px; border-radius:14px; font-size:0.84rem; color:#1e3a8a;">
-              <strong>Security Reminder:</strong> ${INSTITUTE.name} only accepts course fees into its official registered current account. Never transfer funds to personal accounts for trading or tips.
+
+            <div>
+                <h4 class="text-white font-bold text-sm mb-4">Popular Cab Routes</h4>
+                <ul class="space-y-2 text-xs text-slate-400">
+                    <li>• Kolkata to Ranchi Cab</li>
+                    <li>• Ranchi to Kolkata Airport Drop</li>
+                    <li>• Dhanbad to Kolkata Cab</li>
+                    <li>• Patna to Ranchi Taxi</li>
+                    <li>• Jamshedpur to Kolkata Cab</li>
+                </ul>
             </div>
-          </section>
+
+            <div>
+                <h4 class="text-white font-bold text-sm mb-4">Contact Details</h4>
+                <ul class="space-y-3 text-xs">
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="phone" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="text-slate-400 block">Call / WhatsApp:</span>
+                            <a href="tel:+919876543210" class="text-white font-bold text-sm hover:text-blue-400">+91 98765 43210</a>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="mail" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="text-slate-400 block">Email:</span>
+                            <span class="text-white font-semibold">shivtravels@gmail.com</span>
+                        </div>
+                    </li>
+                    <li class="flex items-start gap-2.5">
+                        <i data-lucide="map-pin" class="w-4 h-4 text-blue-400 shrink-0 mt-0.5"></i>
+                        <div>
+                            <span class="text-slate-400 block">Office Address:</span>
+                            <span class="text-white">Station Road, Ranchi / Kolkata</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+
+            <div>
+                <h4 class="text-white font-bold text-sm mb-4">Instant Booking</h4>
+                <p class="text-xs text-slate-400 mb-4">Message us directly on WhatsApp for quick cab confirmation.</p>
+                <a href="https://wa.me/919876543210?text=Hello%20Shiv%20Travels,%20I%20want%20to%20book%20a%20cab." target="_blank" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs py-3 px-4 rounded-xl flex items-center justify-center gap-2 transition">
+                    <i data-lucide="message-circle" class="w-4 h-4"></i> Chat on WhatsApp
+                </a>
+            </div>
         </div>
-      `
-    };
 
-    function renderModuleCards(filter) {
-      const list = filter === "all"
-        ? INSTITUTE.modules
-        : INSTITUTE.modules.filter((m) => m.category === filter);
+        <div class="max-w-7xl mx-auto pt-6 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-2">
+            <p>© 2026 Shiv Travels. All Rights Reserved.</p>
+            <p>Website by <span class="text-slate-300 font-semibold">RAMMS GROUPS</span></p>
+        </div>
+    </footer>
 
-      return list
-        .map(
-          (m) => `
-        <article class="terminal-box" style="display:flex; flex-direction:column; justify-content:space-between;">
-          <div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-              <span class="pill-tag" style="margin:0;">${m.tag}</span>
-              <span class="mono" style="font-size:0.76rem; color:var(--ink-muted); font-weight:700;">${m.code}</span>
-            </div>
-            <h3>${m.title}</h3>
-            <p style="font-size:0.87rem; color:var(--ink-muted);">${m.subtitle}</p>
-            <ul class="topic-list">
-              ${m.topics.map((t) => `<li>${t}</li>`).join("")}
-            </ul>
-          </div>
-          <button class="btn-trade btn-glass" style="width:100%;" data-route="admissions">
-            Request Batch Schedule <span class="btn-arrow">→</span>
-          </button>
-        </article>
-      `
-        )
-        .join("");
-    }
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        lucide.createIcons();
 
-    /* ==========================================================================
-       4. ROUTING, SLIDING PILL NAV & INTERACTIVE ENGINE
-       ========================================================================== */
-    const navEl = document.getElementById("nav-links");
-    const pillEl = document.getElementById("nav-pill");
-    const viewport = document.getElementById("page-viewport");
+        const tomorrow = new Date();
+        tomorrow.setDate(tomorrow.getDate() + 1);
+        document.getElementById('travelDate').value = tomorrow.toISOString().split('T')[0];
 
-    function buildNavigation(activeId) {
-      navEl.querySelectorAll(".nav-btn").forEach((b) => b.remove());
-
-      INSTITUTE.routes.forEach((r) => {
-        const btn = document.createElement("button");
-        btn.className = "nav-btn" + (r.id === activeId ? " active" : "");
-        btn.textContent = r.label;
-        btn.dataset.route = r.id;
-        navEl.appendChild(btn);
-      });
-
-      requestAnimationFrame(() => updateNavPill(activeId));
-    }
-
-    function updateNavPill(activeId) {
-      const activeBtn = navEl.querySelector(`.nav-btn[data-route="${activeId}"]`);
-      if (!activeBtn || window.innerWidth <= 860) return;
-      pillEl.style.width = `${activeBtn.offsetWidth}px`;
-      pillEl.style.transform = `translateX(${activeBtn.offsetLeft - 5}px)`;
-    }
-
-    function switchPage(routeId) {
-      const target = PAGES[routeId] ? routeId : "home";
-      buildNavigation(target);
-
-      viewport.classList.remove("page-enter");
-      void viewport.offsetWidth;
-      viewport.innerHTML = PAGES[target]();
-      viewport.classList.add("page-enter");
-
-      navEl.classList.remove("mobile-open");
-      window.scrollTo({ top: 0, behavior: "smooth" });
-
-      const reveals = viewport.querySelectorAll(".reveal-item");
-      reveals.forEach((el, idx) => {
-        setTimeout(() => el.classList.add("is-visible"), 70 * idx);
-      });
-
-      bindPageInteractions(target);
-    }
-
-    function bindPageInteractions(route) {
-      if (route === "home") {
-        const capSlider = document.getElementById("sim-cap");
-        const riskSlider = document.getElementById("sim-risk");
-        const updateSim = () => {
-          const cap = Number(capSlider.value);
-          const risk = Number(riskSlider.value);
-          const maxLoss = Math.round((cap * risk) / 100);
-          const target = maxLoss * 2;
-          const remainingPct = Math.max(0, (100 - risk * 10)).toFixed(1);
-
-          document.getElementById("sim-cap-label").textContent = "₹" + cap.toLocaleString("en-IN");
-          document.getElementById("sim-risk-label").textContent = risk.toFixed(1) + "%";
-          document.getElementById("sim-sl").textContent = "₹" + maxLoss.toLocaleString("en-IN");
-          document.getElementById("sim-tgt").textContent = "₹" + target.toLocaleString("en-IN");
-          document.getElementById("sim-buf").textContent = remainingPct + "%";
+        const distanceMap = {
+            "Kolkata-Ranchi": 400,
+            "Ranchi-Kolkata": 400,
+            "Kolkata-Dhanbad": 270,
+            "Dhanbad-Kolkata": 270,
+            "Kolkata-Jamshedpur": 290,
+            "Jamshedpur-Kolkata": 290,
+            "Kolkata-Patna": 580,
+            "Patna-Kolkata": 580,
+            "Kolkata-Deoghar": 325,
+            "Ranchi-Patna": 330,
+            "Patna-Ranchi": 330,
+            "Ranchi-Dhanbad": 150,
+            "Dhanbad-Ranchi": 150,
+            "Ranchi-Jamshedpur": 130,
+            "Jamshedpur-Ranchi": 130,
+            "Dhanbad-Patna": 270,
+            "Patna-Dhanbad": 270,
+            "Bokaro-Kolkata": 310,
+            "Bokaro-Ranchi": 115
         };
-        capSlider.addEventListener("input", updateSim);
-        riskSlider.addEventListener("input", updateSim);
-      }
 
-      if (route === "curriculum") {
-        const filterBar = document.getElementById("module-filters");
-        const grid = document.getElementById("modules-grid");
-        filterBar.addEventListener("click", (e) => {
-          const chip = e.target.closest(".filter-chip");
-          if (!chip) return;
-          filterBar.querySelectorAll(".filter-chip").forEach((c) => c.classList.remove("active"));
-          chip.classList.add("active");
-          grid.innerHTML = renderModuleCards(chip.dataset.filter);
-        });
-      }
+        let currentTripType = "One-Way Drop";
 
-      if (route === "faq") {
-        document.querySelectorAll(".acc-head").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            btn.parentElement.classList.toggle("open");
-          });
-        });
-      }
+        // Google Sheet Apps Script URL (Baad me yahan paste karein)
+        const GOOGLE_SHEET_SCRIPT_URL = ""; 
+        const OWNER_WHATSAPP_NUMBER = "919876543210";
 
-      if (route === "admissions") {
-        const form = document.getElementById("admission-form");
-        form.addEventListener("submit", (e) => {
-          e.preventDefault();
-          const name = document.getElementById("inp-name").value.trim();
-          const feedback = document.getElementById("form-feedback");
-          feedback.textContent = `✓ Thank you, ${name}. Your orientation request with ${INSTITUTE.name} has been logged. Our counseling desk will reach out within 24 working hours.`;
-          form.reset();
-        });
-      }
-    }
+        function setTripType(type) {
+            currentTripType = type;
+            const btnOne = document.getElementById('btn-oneway');
+            const btnRound = document.getElementById('btn-round');
 
-    /* ==========================================================================
-       5. BUTTON RIPPLE & GLOBAL DELEGATION
-       ========================================================================== */
-    document.addEventListener("click", (e) => {
-      const tradeBtn = e.target.closest(".btn-trade");
-      if (tradeBtn) {
-        const rect = tradeBtn.getBoundingClientRect();
-        const circle = document.createElement("span");
-        const size = Math.max(rect.width, rect.height);
-        circle.style.width = circle.style.height = `${size}px`;
-        circle.style.left = `${e.clientX - rect.left - size / 2}px`;
-        circle.style.top = `${e.clientY - rect.top - size / 2}px`;
-        circle.className = "ripple-wave";
-        tradeBtn.appendChild(circle);
-        setTimeout(() => circle.remove(), 600);
-      }
+            if (type === 'One-Way Drop') {
+                btnOne.className = "py-2 text-xs font-bold rounded-lg bg-white text-blue-600 shadow-sm transition";
+                btnRound.className = "py-2 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition";
+            } else {
+                btnRound.className = "py-2 text-xs font-bold rounded-lg bg-white text-blue-600 shadow-sm transition";
+                btnOne.className = "py-2 text-xs font-bold rounded-lg text-slate-600 hover:text-slate-900 transition";
+            }
+            calculateFare();
+        }
 
-      const routeTrigger = e.target.closest("[data-route]");
-      if (routeTrigger) {
-        switchPage(routeTrigger.dataset.route);
-      }
-    });
+        function calculateFare() {
+            const pickup = document.getElementById('pickupCity').value;
+            const drop = document.getElementById('dropCity').value;
+            const carSelect = document.getElementById('carSelect');
+            const selectedOption = carSelect.options[carSelect.selectedIndex];
+            const carName = selectedOption.value;
+            const ratePerKm = parseInt(selectedOption.getAttribute('data-rate'));
 
-    document.getElementById("mobile-burger").addEventListener("click", () => {
-      navEl.classList.toggle("mobile-open");
-    });
+            let km = 300;
+            if (pickup === drop) {
+                km = 80;
+            } else {
+                const key = `${pickup}-${drop}`;
+                km = distanceMap[key] || 350;
+            }
 
-    window.addEventListener("resize", () => {
-      const active = navEl.querySelector(".nav-btn.active");
-      if (active) updateNavPill(active.dataset.route);
-    });
+            if (currentTripType === "Round Trip" && pickup !== drop) {
+                km = km * 2;
+            }
 
-    /* ==========================================================================
-       6. MANDATORY SEBI FOOTER RENDER
-       ========================================================================== */
-    document.getElementById("site-footer").innerHTML = `
-      <div class="shell">
-        <div class="sebi-notice">
-          <strong>MANDATORY REGULATORY & RISK DISCLAIMER:</strong> Trading in Futures and Options (Derivatives) involves substantial risk of capital loss and is not suitable for every investor. <strong>${INSTITUTE.name}</strong> is purely an educational training institution and is <strong>NOT registered with SEBI</strong> as an Investment Adviser (IA) or Research Analyst (RA). No content, simulator, or classroom session on this website constitutes investment advice, stock tips, or guaranteed return assurances.
-        </div>
-        <div class="footer-meta">
-          <span>© ${new Date().getFullYear()} ${INSTITUTE.name} (${INSTITUTE.udyam}). All Rights Reserved.</span>
-          <span>Educational Portal • No Live Advisory</span>
-        </div>
-      </div>
-    `;
+            const totalFare = km * ratePerKm;
+            const routeText = pickup === drop 
+                ? `${pickup} Local (80 km)` 
+                : `${pickup} to ${drop} (${currentTripType})`;
 
-    // Boot Application
-    switchPage("home");
-  </script>
+            document.getElementById('routeDisplay').innerText = routeText;
+            document.getElementById('fareDisplay').innerHTML = `₹${totalFare.toLocaleString('en-IN')} <span class="text-xs font-normal text-blue-100">(Approx. ${km} km)</span>`;
+            document.getElementById('carDisplay').innerText = `Car: ${carName}`;
+
+            document.getElementById('formRoute').value = routeText;
+            document.getElementById('formVehicle').value = carName;
+            document.getElementById('formFare').value = `₹${totalFare.toLocaleString('en-IN')} (${km} km)`;
+        }
+
+        function quickSelectCar(carValue, cardElement) {
+            document.querySelectorAll('.fleet-item').forEach(el => el.classList.remove('car-card-active'));
+            cardElement.classList.add('car-card-active');
+
+            const carSelect = document.getElementById('carSelect');
+            carSelect.value = carValue;
+            calculateFare();
+
+            document.getElementById('booking-box').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function syncToBookingForm() {
+            calculateFare();
+        }
+
+        async function handleBookingSubmit(e) {
+            e.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const statusAlert = document.getElementById('statusAlert');
+
+            const formData = {
+                timestamp: new Date().toLocaleString('en-IN'),
+                route: document.getElementById('formRoute').value,
+                vehicle: document.getElementById('formVehicle').value,
+                fare: document.getElementById('formFare').value,
+                name: document.getElementById('custName').value,
+                phone: document.getElementById('custPhone').value,
+                date: document.getElementById('travelDate').value,
+                time: document.getElementById('travelTime').value,
+                address: document.getElementById('pickupAddress').value
+            };
+
+            btn.disabled = true;
+            btn.innerHTML = `<span>Sending Request...</span>`;
+
+            try {
+                if (GOOGLE_SHEET_SCRIPT_URL !== "") {
+                    await fetch(GOOGLE_SHEET_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify(formData)
+                    });
+                }
+
+                statusAlert.classList.remove('hidden');
+                statusAlert.innerHTML = `
+                    ✅ Thank you <strong>${formData.name}</strong>! Your cab inquiry for <strong>${formData.route}</strong> (${formData.vehicle}) on <strong>${formData.date}</strong> has been received. We will call you shortly.
+                `;
+                btn.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5"></i> <span>Request Submitted!</span>`;
+                lucide.createIcons();
+            } catch (error) {
+                statusAlert.classList.remove('hidden');
+                statusAlert.innerText = "Request received! Please click 'Book on WhatsApp' for fastest confirmation.";
+            } finally {
+                btn.disabled = false;
+            }
+        }
+
+        function sendToWhatsApp() {
+            const name = document.getElementById('custName').value || "Customer";
+            const phone = document.getElementById('custPhone').value || "Not Provided";
+            const route = document.getElementById('formRoute').value;
+            const vehicle = document.getElementById('formVehicle').value;
+            const fare = document.getElementById('formFare').value;
+            const date = document.getElementById('travelDate').value;
+            const time = document.getElementById('travelTime').value;
+            const address = document.getElementById('pickupAddress').value || "Will share on call";
+
+            const message = `*CAB BOOKING INQUIRY - SHIV TRAVELS*%0A` +
+                            `--------------------------------%0A` +
+                            `*Name:* ${name}%0A` +
+                            `*Phone:* ${phone}%0A` +
+                            `*Route:* ${route}%0A` +
+                            `*Car:* ${vehicle}%0A` +
+                            `*Est. Fare:* ${fare}%0A` +
+                            `*Date & Time:* ${date} at ${time}%0A` +
+                            `*Pickup:* ${address}`;
+
+            window.open(`https://wa.me/${OWNER_WHATSAPP_NUMBER}?text=${message}`, '_blank');
+        }
+
+        calculateFare();
+    </script>
 </body>
 </html>
